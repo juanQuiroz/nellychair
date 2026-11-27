@@ -390,16 +390,7 @@ export default function DeyssiWebsite() {
               </div>
             </div>
             <div className="postcard__imprint">
-              <p>
-              © {new Date().getFullYear()} Deyssi — Frutas de Yauyos. Sus datos
-              personales se tratan conforme a la Ley de Protección de Datos
-              Personales del Perú. Foto del camino:{" "}
-              <a href="https://commons.wikimedia.org/w/index.php?curid=60022232">
-                “Laguna en la ruta a Nor Yauyos”
-              </a>{" "}
-              de Heiner Amado Cadillo,{" "}
-              <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
-              </p>
+              <p>© {new Date().getFullYear()} Deyssi — Frutas de Yauyos.</p>
             </div>
           </div>
         </div>
