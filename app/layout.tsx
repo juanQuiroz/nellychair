@@ -1,45 +1,47 @@
 import type React from "react"
-import type { Metadata } from "next"
-import { Poppins } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import { WHATSAPP_PHONE } from "@/lib/site"
 import "./globals.css"
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-poppins",
-})
-
 export const metadata: Metadata = {
-  title: "Deisy - Manzanas Premium de Yauyos | Distribuidora de Frutas",
+  title: "Deyssi — Fruta de Yauyos por caja | Manzana, palta y chirimoya",
   description:
-    "Deisy: distribuidora de manzanas premium del interior del Perú (Yauyos). Variedades frescas, calidad garantizada. Contacto exclusivo por WhatsApp.",
+    "Deyssi: empresa familiar de Yauyos que vende manzanas, paltas y chirimoyas por caja a mercados, juguerías y distribuidoras de todo el Perú. Pedidos solo por WhatsApp.",
   generator: "Next.js",
-  keywords: "manzanas, frutas, Yauyos, Perú, distribuidora, premium, calidad",
+  keywords: "manzanas, palta, chirimoya, frutas, Yauyos, Perú, distribuidora, por caja, mayorista",
   openGraph: {
-    title: "Deisy - Manzanas Premium de Yauyos",
-    description: "Manzanas de altura, sabor incomparable. Suministro confiable para mercados y negocios.",
+    title: "Deyssi — Fruta de Yauyos por caja",
+    description: "Manzanas, paltas y chirimoyas de altura. Suministro confiable para mercados y negocios.",
     type: "website",
     locale: "es_PE",
+    images: ["/manzanas-yauyos.jpg"],
   },
+}
+
+export const viewport: Viewport = {
+  themeColor: "#15301f",
 }
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  name: "Deisy - Distribuidora de Frutas",
-  description: "Distribuidora de manzanas premium de Yauyos, Perú",
+  name: "Deyssi — Frutas de Yauyos",
+  description: "Empresa familiar que distribuye manzanas, paltas y chirimoyas de Yauyos, Perú",
+  image: "/manzanas-yauyos.jpg",
+  telephone: `+${WHATSAPP_PHONE}`,
   address: {
     "@type": "PostalAddress",
-    addressRegion: "Yauyos",
+    addressRegion: "Yauyos, Lima",
     addressCountry: "PE",
   },
+  openingHours: "Mo-Sa 07:00-18:00",
   contactPoint: {
     "@type": "ContactPoint",
-    contactType: "customer service",
+    contactType: "sales",
+    telephone: `+${WHATSAPP_PHONE}`,
     availableLanguage: "Spanish",
   },
-  sameAs: "https://wa.me/{WHATSAPP_PHONE}",
+  sameAs: `https://wa.me/${WHATSAPP_PHONE}`,
 }
 
 export default function RootLayout({
@@ -48,8 +50,15 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={poppins.variable}>
+    <html lang="es" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=general-sans@400,401,500,700&display=swap"
+        />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body className="font-sans antialiased">{children}</body>
